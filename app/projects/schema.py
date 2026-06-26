@@ -2,6 +2,9 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Field, model_validator, field_validator
 
 
+class ProjectPath(BaseModel):
+    project_id: int=Field(gt=0)
+
 class ProjectCreateRequest(BaseModel):
     key: str
     name: str
