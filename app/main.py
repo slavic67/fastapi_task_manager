@@ -1,8 +1,8 @@
 from enum import Enum
 from random import random
 
-from fastapi import FastAPI, Response, HTTPException
-from fastapi.params import Query
+from fastapi import FastAPI, Response, HTTPException, Request
+from fastapi.params import Query, Body
 
 app = FastAPI()
 
@@ -27,3 +27,11 @@ def get_posts(
         order: SortOrder = SortOrder.asc,
 ):
     return {"limit": limit, "offset": offset, "tags": tags, "order": order}
+
+@app.post("/posts")
+async def create_post(
+        request: Request,
+        body: dict = Body
+):
+    data = body
+    return data
