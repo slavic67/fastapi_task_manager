@@ -8,10 +8,6 @@ class UnauthHTTPException(HTTPException):
     def __init__(self) -> None:
         super().__init__(401,"Не авторизован")
 
-@app.get("/")
-def root(response: Response):
-    num = random()
-    if num >0.5:
-        raise UnauthHTTPException()
-    response.status_code=201
-    return {"Score":num}
+@app.get("/post/{post_id}")
+def get_post(post_id: int):
+    return {"id" : post_id}
