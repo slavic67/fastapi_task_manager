@@ -4,23 +4,22 @@
 from fastapi import APIRouter, Depends
 
 from projects.schema import ProjectCreateRequest, ProjectCreateResponse, ProjectPath, ProjectUpdateRequest, \
-    ProjectUpdateResponse
+    ProjectUpdateResponse, ProjectGetResponse
 
-router = APIRouter(
-    prefix="/projects"
-)
+router = APIRouter(prefix="/projects")
 
 
-@router.get("/{project_id}")
+@router.get("/{project_id}", response_model=ProjectGetResponse)
 def get_project(
         path: ProjectPath = Depends()
 ):
-    return {"id": path.project_id}
+    return ProjectGetResponse(id=path.project_id)
+
 
 @router.patch("/{project_id}", response_model=ProjectUpdateResponse)
 def update_project(
         data: ProjectUpdateRequest,
-        path: ProjectPath= Depends(),
+        path: ProjectPath = Depends(),
 ):
     return ProjectUpdateResponse(
         id=path.project_id,
@@ -30,7 +29,7 @@ def update_project(
     )
 
 
-@router.post("/", response_model=ProjectCreateResponse)
+@router.post("/", response_model=ProjectCreateResponse, status_code=201)
 async def create_project(data: ProjectCreateRequest):
     return ProjectCreateResponse(
         id=1,
