@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends
 from projects.schema import ProjectCreateRequest, ProjectCreateResponse, ProjectPath, ProjectUpdateRequest, \
     ProjectUpdateResponse, ProjectGetResponse
 
-router = APIRouter(prefix="/projects",tags=["Projects"])
+router = APIRouter(prefix="/v1/projects",tags=["Projects"])
 
 
 @router.get("/{project_id}", response_model=ProjectGetResponse,
