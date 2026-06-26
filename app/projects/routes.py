@@ -3,13 +3,16 @@
 
 from fastapi import APIRouter
 
-from projects.schema import ProjectCreateRequest
+from projects.schema import ProjectCreateRequest, ProjectCreateResponse
 
 router = APIRouter(
     prefix="/projects"
 )
 
 
-@router.post("/")
+@router.post("/", response_model=ProjectCreateResponse)
 async def create_project(data: ProjectCreateRequest):
-    return data
+    return ProjectCreateResponse(
+        id=1,
+        name=data.name,
+    )
