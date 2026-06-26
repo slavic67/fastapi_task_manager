@@ -12,6 +12,8 @@ router = APIRouter(
 
 @router.post("/", response_model=ProjectCreateResponse)
 async def create_project(data: ProjectCreateRequest):
+
+    print(data)
     return ProjectCreateResponse(
         id=1,
         name=data.name,
