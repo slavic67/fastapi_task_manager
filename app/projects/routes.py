@@ -5,16 +5,21 @@ from fastapi import APIRouter, Depends
 
 from projects.schema import ProjectCreateRequest, ProjectCreateResponse, ProjectPath, ProjectUpdateRequest, \
     ProjectUpdateResponse, ProjectGetResponse
+from projects.service import ProjectServiceDeps
 
 router = APIRouter(prefix="/v1/projects",tags=["Projects"])
 
 
-@router.get("/{project_id}", response_model=ProjectGetResponse,
-            description="""Получает проект по его id, если проекта нет, возвращает ошибку""")
+@router.get("/{project_id}",
+            response_model=ProjectGetResponse,
+            description="""Получает проект по его id, если проекта нет, возвращает ошибку"""
+            )
 def get_project(
+        service: ProjectServiceDeps,
         path: ProjectPath = Depends()
 ):
-    return ProjectGetResponse(id=path.project_id)
+    res = service.get_project(path.project_id)
+    return ProjectGetResponse(id=res)
 
 
 @router.patch("/{project_id}", response_model=ProjectUpdateResponse)
