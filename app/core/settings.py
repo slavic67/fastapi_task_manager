@@ -1,7 +1,8 @@
 from typing import Annotated
+from urllib.parse import urlparse
 
 from fastapi import Depends, Request
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,7 +21,7 @@ class Settings(BaseSettings):
         extra='ignore'
     )
 
-    database_url: str = Field(validation_alias="DATABASE_URL")
+    database_url: str
 
     @property
     def app(self) -> AppSettings:
@@ -29,6 +30,20 @@ class Settings(BaseSettings):
     @property
     def db(self) -> DatabaseSettings:
         return DatabaseSettings(url=self.database_url)
+
+    # @field_validator("database_url")
+    def validate_database_url(cls, v: str) -> str:
+        parsed = urlparse(v)
+
+        if parsed.scheme not in {"postgresql", "postgresql+asyncpg"}:
+            raise ValueError("database_url scheme must be postgresql or postgresql+asyncpg")
+
+        if not parsed.hostname:
+            raise ValueError("database_url must include hostname")
+
+        dbname=(parsed.path or "").lstrip("/")
+        if not dbname:
+            raise ValueError("database_url must include database")
 
 def get_settings(request: Request) -> Settings:
     return request.app.state.settings
