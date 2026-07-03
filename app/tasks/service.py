@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import Depends
 
-from tasks.repository import TaskRepository, TaskRepositoryDeps
+from .repository import TaskRepository, TaskRepositoryDeps
 
 
 def get_task_service(repo: TaskRepositoryDeps):

@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
-from projects.repository import ProjectRepositoryDeps, ProjectRepository
+from .repository import ProjectRepositoryDeps, ProjectRepository
 
 
 def get_project_service(repo: ProjectRepositoryDeps):

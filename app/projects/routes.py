@@ -3,9 +3,9 @@
 
 from fastapi import APIRouter, Depends
 
-from projects.schema import ProjectCreateRequest, ProjectCreateResponse, ProjectPath, ProjectUpdateRequest, \
+from .schema import ProjectCreateRequest, ProjectCreateResponse, ProjectPath, ProjectUpdateRequest, \
     ProjectUpdateResponse, ProjectGetResponse
-from projects.service import ProjectServiceDeps
+from .service import ProjectServiceDeps
 
 router = APIRouter(prefix="/v1/projects",tags=["Projects"])
 

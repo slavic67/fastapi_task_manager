@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import Depends
 
-from projects.db import DbSessionDeps
+from .db import DbSessionDeps
 
 
 class ProjectRepository():
