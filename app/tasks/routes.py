@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 
 from tasks.schema import TaskGetResponse, TaskPath
+from tasks.service import TaskServiceDeps
 
 router = APIRouter(prefix="/v1/tasks", tags=["Tasks"])
 
@@ -11,6 +12,8 @@ router = APIRouter(prefix="/v1/tasks", tags=["Tasks"])
     description="""Получает задачу по его id, если задачи нет, возвращает ошибку"""
 )
 def get_task(
+        service: TaskServiceDeps,
         path: TaskPath = Depends()
 ):
-    return TaskGetResponse(id= path.task_id)
+    res = service.get(path.task_id)
+    return TaskGetResponse(id= res)

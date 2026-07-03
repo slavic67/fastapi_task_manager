@@ -6,7 +6,6 @@ from projects.repository import ProjectRepositoryDeps, ProjectRepository
 
 
 def get_project_service(repo: ProjectRepositoryDeps):
-    print("get_project_service")
     return ProjectService(repo)
 
 

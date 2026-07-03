@@ -10,7 +10,6 @@ class ProjectRepository():
         return project_id
 
 def get_project_repository(db: DbSessionDeps):
-    print("get_project_repository")
     return ProjectRepository()
 
 ProjectRepositoryDeps = Annotated[ProjectRepository, Depends(get_project_repository)]
