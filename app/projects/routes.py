@@ -37,8 +37,8 @@ def update_project(
 
 @router.post("/", response_model=ProjectCreateResponse, status_code=201)
 async def create_project(service: ProjectServiceDeps, data: ProjectCreateRequest):
-    res = await service.create()
+    res = await service.create(data)
     return ProjectCreateResponse(
-        id=1,
-        name=data.name,
+        id=res.id,
+        name=res.name,
     )

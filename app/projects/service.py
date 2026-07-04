@@ -2,7 +2,9 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
+from .model import Project
 from .repository import ProjectRepositoryDeps, ProjectRepository
+from .schema import ProjectCreateRequest
 
 
 def get_project_service(repo: ProjectRepositoryDeps):
@@ -17,8 +19,13 @@ class ProjectService:
     def get(self, project_id: int):
         return self.repo.get_by_id(project_id)
 
-    async def create(self):
-        return await self.repo.create()
+    async def create(self, data: ProjectCreateRequest):
+        project = Project(
+            key=data.key,
+            name=data.name,
+            description=data.description,
+        )
+        return await self.repo.create(project)
 
 
 ProjectServiceDeps = Annotated[ProjectService, Depends(get_project_service)]

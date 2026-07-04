@@ -13,3 +13,8 @@ class Project(Base):
     )
     name: Mapped[str | None] = mapped_column(String(255), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=False)
+
+    def __init__(self, key : str, name: str | None = None, description: str | None = None):
+        self.key = key
+        self.name = name
+        self.description = description
