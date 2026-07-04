@@ -20,6 +20,5 @@ def get_task(
         path: TaskPath = Depends()
 ):
     res = service.get(path.task_id)
-    logger.warning(f"ID: {res}")
-    logger.info(f"ID : {res}")
+    logger.info(f"ID : {res}", extra={"task_id": 1})
     return TaskGetResponse(id= res)
