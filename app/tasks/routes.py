@@ -1,6 +1,6 @@
 import logging
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 
 from app.core.settings import SettingsDeps
 from .schema import TaskGetResponse, TaskPath
@@ -20,5 +20,7 @@ def get_task(
         path: TaskPath = Depends()
 ):
     res = service.get(path.task_id)
+    if not res:
+        raise HTTPException(500, "Ошибка чтения ID")
     logger.info(f"ID : {res}", extra={"task_id": 1})
     return TaskGetResponse(id= res)
