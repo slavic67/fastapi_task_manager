@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     def auth(self) -> AuthSettings:
         return AuthSettings(jwt_secret=self.jwt_secret)
 
-    # @field_validator("database_url")
+    @field_validator("database_url")
     def validate_database_url(cls, v: str) -> str:
         parsed = urlparse(v)
 
@@ -52,6 +52,8 @@ class Settings(BaseSettings):
         dbname=(parsed.path or "").lstrip("/")
         if not dbname:
             raise ValueError("database_url must include database")
+
+        return v
 
 def get_settings(request: Request) -> Settings:
     return request.app.state.settings
