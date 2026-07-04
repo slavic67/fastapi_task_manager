@@ -28,6 +28,16 @@ async def get_project(
         description=project.description,
     )
 
+@router.delete(
+    "/{project_id}",
+    description="""Удаляет проект по его id, если нет, возвращает ошибку""")
+async def delete_project(
+    service: ProjectServiceDeps,
+        path: ProjectPath = Depends(),
+):
+    success = await service.delete(path.project_id)
+    if not success:
+        raise HTTPException(404, "Project not found")
 
 @router.patch("/{project_id}", response_model=ProjectUpdateResponse)
 async def update_project(
