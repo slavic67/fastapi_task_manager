@@ -1,6 +1,7 @@
-from typing import AsyncGenerator
+from typing import AsyncGenerator, Annotated
 
-from sqlalchemy import text
+from fastapi import Depends
+from sqlalchemy import text, select
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 
 from app.core.settings import Settings
@@ -22,7 +23,9 @@ async def get_session() -> AsyncGenerator[AsyncSession, None]:
     async with async_session_local() as session:
         yield session
 
-async def check_db() -> int:
+async def check_db(session: AsyncSession) -> int:
     async with engine.connect() as conn:
-        result = await conn.execute(text("SELECT 1"))
+        result = await session.execute(select(1))
         return result.scalar_one()
+
+DbSessionDeps = Annotated[AsyncSession, Depends(get_session)]

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.core.settings import SettingsDeps
 from .schema import TaskGetResponse, TaskPath
 from .service import TaskServiceDeps
-from ..core.db import check_db
+from ..core.db import check_db, DbSessionDeps
 
 router = APIRouter(prefix="/v1/tasks", tags=["Tasks"])
 logger = logging.getLogger(__name__)
@@ -18,9 +18,10 @@ logger = logging.getLogger(__name__)
 )
 async def get_task(
         service: TaskServiceDeps,
+        db_session: DbSessionDeps,
         path: TaskPath = Depends()
 ):
-    data = await check_db()
+    data = await check_db(db_session)
     logger.info("DB check: %s", data)
     res = service.get(path.task_id)
     if not res:
