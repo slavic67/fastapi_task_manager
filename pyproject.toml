@@ -3,8 +3,10 @@ name = "fastapi-larichev"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "asyncpg>=0.31.0",
     "fastapi[standard]>=0.138.1",
     "pydantic>=2.13.4",
+    "sqlalchemy[asyncio]>=2.0.51",
 ]
 
 [dependency-groups]
