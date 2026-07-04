@@ -3,6 +3,7 @@ from typing import AsyncGenerator, Annotated
 from fastapi import Depends
 from sqlalchemy import text, select
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
+from sqlalchemy.orm import DeclarativeBase
 
 from app.core.settings import Settings
 
@@ -29,3 +30,7 @@ async def check_db(session: AsyncSession) -> int:
         return result.scalar_one()
 
 DbSessionDeps = Annotated[AsyncSession, Depends(get_session)]
+
+
+class Base(DeclarativeBase):
+    pass
