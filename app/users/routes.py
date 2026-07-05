@@ -2,7 +2,7 @@ import logging
 
 from fastapi import APIRouter
 
-from app.users.schema import UserRegisterResponse, UserRegisterRequest
+from app.users.schema import UserRegisterResponse, UserRegisterRequest, UserLoginResponse, UserLoginRequest
 from app.users.service import UserServiceDeps
 
 router = APIRouter(prefix="/v1/auth", tags=["Auth"])
@@ -15,4 +15,11 @@ async def register(service: UserServiceDeps, data: UserRegisterRequest):
     return UserRegisterResponse(
         id=res.id,
         email=res.email,
+    )
+
+@router.post("/login", response_model=UserLoginResponse)
+async def login(service: UserServiceDeps, data: UserLoginRequest):
+    res = await service.authenticate(data)
+    return UserLoginResponse(
+        is_loggined=res
     )
