@@ -11,10 +11,8 @@ class TaskRepository():
     def __init__(self, session: DbSessionDeps):
         self.session = session
 
-    def get_by_id(self, task_id: int):
-        if task_id > 100:
-            raise ValueError("Больше 100")
-        return task_id
+    async def get_by_id(self, task_id: int):
+        return await self.session.get(Task, task_id)
 
     async def save(self, task: Task) -> Task:
         self.session.add(task)
