@@ -40,7 +40,9 @@ class Settings(BaseSettings):
 
     @property
     def auth(self) -> AuthSettings:
-        return AuthSettings(secret=self.jwt_secret, expire_minutes=self.jwt_expire_minutes)
+        return AuthSettings(
+            secret=self.jwt_secret, expire_minutes=self.jwt_expire_minutes
+        )
 
     @field_validator("database_url")
     def validate_database_url(cls, v: str) -> str:

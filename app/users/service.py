@@ -11,21 +11,21 @@ from app.users.security import hash_password, verify_password
 
 logger = logging.getLogger(__name__)
 
+
 def get_user_service(
-        user_repo: UserRepositoryDeps,
+    user_repo: UserRepositoryDeps,
 ):
     return UserService(user_repo)
 
-class UserService:
 
+class UserService:
     def __init__(self, user_repo: UserRepositoryDeps):
         self.user_repo = user_repo
 
     async def get(self, user_id: int):
         return await self.user_repo.get_by_id(user_id)
 
-
-    async def create(self,data: UserRegisterRequest):
+    async def create(self, data: UserRegisterRequest):
         user = await self.user_repo.get_by_email(data.email)
         if user:
             raise HTTPException(400, "User already exists")
@@ -34,7 +34,7 @@ class UserService:
         saved_user = await self.user_repo.save(user)
         return create_access_token(saved_user.id)
 
-    async def authenticate(self, data: UserLoginRequest)-> str:
+    async def authenticate(self, data: UserLoginRequest) -> str | None:
         user = await self.user_repo.get_by_email(data.email)
         if user is None:
             return None

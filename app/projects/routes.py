@@ -1,5 +1,6 @@
 # GET Query rnd_from и rnd_to, возвращающий случайный int
 # в этом диапазоне
+import logging
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -12,8 +13,10 @@ from .schema import (
     ProjectGetResponse,
 )
 from .service import ProjectServiceDeps
+from ..users.current_user import CurrentUserDeps
 
 router = APIRouter(prefix="/v1/projects", tags=["Projects"])
+logger = logging.getLogger(__name__)
 
 
 @router.get(
@@ -21,7 +24,13 @@ router = APIRouter(prefix="/v1/projects", tags=["Projects"])
     response_model=ProjectGetResponse,
     description="""Получает проект по его id, если проекта нет, возвращает ошибку""",
 )
-async def get_project(service: ProjectServiceDeps, path: ProjectPath = Depends()):
+async def get_project(
+        service: ProjectServiceDeps,
+        current_user: CurrentUserDeps,
+        path: ProjectPath = Depends(),
+
+):
+    logger.info(current_user.email)
     project = await service.get(path.project_id)
     if project is None:
         raise HTTPException(404, "Project not found")

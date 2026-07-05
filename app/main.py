@@ -21,7 +21,7 @@ def create_app() -> FastAPI:
         openapi_tags=[
             {"name": "Projects", "description": "Управление проектами"},
             {"name": "Tasks", "description": "Управление задачами"},
-            {"name":"Auth", "description": "Авторизация пользователя"}
+            {"name": "Auth", "description": "Авторизация пользователя"},
         ],
     )
 

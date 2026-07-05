@@ -3,8 +3,14 @@ import logging
 from fastapi import APIRouter, Depends, HTTPException
 
 from .models import Task
-from .schema import TaskGetResponse, TaskPath, TaskCreateResponse, TaskCreateRequest, TaskSearchResponse, \
-    TaskSearchParams
+from .schema import (
+    TaskGetResponse,
+    TaskPath,
+    TaskCreateResponse,
+    TaskCreateRequest,
+    TaskSearchResponse,
+    TaskSearchParams,
+)
 from .service import TaskServiceDeps
 
 router = APIRouter(prefix="/v1/tasks", tags=["Tasks"])
@@ -26,15 +32,16 @@ async def get_task(service: TaskServiceDeps, path: TaskPath = Depends()):
         project_id=res.project_id,
     )
 
+
 @router.get(
     "/",
     response_model=TaskSearchResponse,
     description="Поиск задач",
 )
 async def search_tasks(
-        service: TaskServiceDeps,
-        params: TaskSearchParams = Depends(),
-) :
+    service: TaskServiceDeps,
+    params: TaskSearchParams = Depends(),
+):
     tasks, total = await service.search(params)
     return TaskSearchResponse(
         items=[
@@ -51,6 +58,7 @@ async def search_tasks(
         limit=params.limit,
         offset=params.offset,
     )
+
 
 @router.post("/", response_model=TaskCreateResponse, status_code=201)
 async def create_task(service: TaskServiceDeps, data: TaskCreateRequest):

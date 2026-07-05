@@ -7,8 +7,11 @@ class UserLoginRequest(BaseModel):
 
     model_config = {"extra": "forbid"}
 
+
 class JWTResponse(BaseModel):
-    token: str | None
+    access_token: str | None
+    token_type: str = "bearer"
+
 
 class UserRegisterRequest(BaseModel):
     email: str

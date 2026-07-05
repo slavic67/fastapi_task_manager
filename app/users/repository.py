@@ -8,7 +8,6 @@ from app.users.model import User
 
 
 class UserRepository:
-
     def __init__(self, session: DbSessionDeps):
         self.session = session
 
@@ -16,9 +15,7 @@ class UserRepository:
         return await self.session.get(User, user_id)
 
     async def get_by_email(self, email: str) -> User | None:
-        result = await self.session.execute(
-            select(User).where(User.email == email)
-        )
+        result = await self.session.execute(select(User).where(User.email == email))
         return result.scalar_one_or_none()
 
     async def save(self, user: User):
@@ -30,5 +27,6 @@ class UserRepository:
 
 def get_user_repository(session: DbSessionDeps):
     return UserRepository(session)
+
 
 UserRepositoryDeps = Annotated[UserRepository, Depends(get_user_repository)]

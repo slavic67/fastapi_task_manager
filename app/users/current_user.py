@@ -8,18 +8,19 @@ from app.users.jwt import decode_access_token
 from app.users.model import User
 from app.users.service import UserServiceDeps
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/v1/auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/v1/auth/login/token")
+
 
 async def get_current_user(
-        token: Annotated[str, Depends(oauth2_scheme)],
-        service: UserServiceDeps
+    token: Annotated[str, Depends(oauth2_scheme)], service: UserServiceDeps
 ) -> User:
-    user_id= decode_access_token(token)
+    user_id = decode_access_token(token)
     if user_id is None:
         raise HTTPException(401, "Invalid token")
     user = await service.get(user_id)
     if user is None:
         raise HTTPException(401, "Invalid token")
     return user
+
 
 CurrentUserDeps = Annotated[User, Depends(get_current_user)]
