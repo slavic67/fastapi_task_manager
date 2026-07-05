@@ -2,7 +2,8 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from .schema import TaskGetResponse, TaskPath
+from .models import Task
+from .schema import TaskGetResponse, TaskPath, TaskCreateResponse, TaskCreateRequest
 from .service import TaskServiceDeps
 
 router = APIRouter(prefix="/v1/tasks", tags=["Tasks"])
@@ -23,3 +24,14 @@ async def get_task(
         raise HTTPException(500, "Ошибка чтения ID")
     logger.info(f"ID : {res}", extra={"task_id": 1})
     return TaskGetResponse(id=res)
+
+@router.post("/" , response_model=TaskCreateResponse, status_code=201)
+async def create_task(service: TaskServiceDeps, data: TaskCreateRequest):
+    res: Task= await service.create(data)
+    return TaskCreateResponse(
+        id=res.id,
+        title=res.title,
+        description=res.description,
+        is_completed=res.is_completed,
+        project_id=res.project_id
+    )
