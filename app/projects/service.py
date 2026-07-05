@@ -12,7 +12,6 @@ def get_project_service(repo: ProjectRepositoryDeps):
 
 
 class ProjectService:
-
     def __init__(self, repo: ProjectRepository):
         self.repo = repo
 

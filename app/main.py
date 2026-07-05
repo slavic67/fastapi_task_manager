@@ -8,25 +8,18 @@ from app.projects.routes import router as project_router
 from app.tasks.routes import router as task_router
 
 
-
 def create_app() -> FastAPI:
 
     settings = Settings()
 
-    new_app= FastAPI(
+    new_app = FastAPI(
         title=settings.app.name,
         description="API для работы приложения аналога Jira",
         version="0.1.1",
         openapi_tags=[
-            {
-                "name": "Projects",
-                "description": "Управление проектами"
-            },
-            {
-                "name": "Tasks",
-                "description": "Управление задачами"
-            }
-        ]
+            {"name": "Projects", "description": "Управление проектами"},
+            {"name": "Tasks", "description": "Управление задачами"},
+        ],
     )
 
     new_app.state.settings = settings
@@ -34,5 +27,6 @@ def create_app() -> FastAPI:
     new_app.include_router(project_router)
     new_app.include_router(task_router)
     return new_app
+
 
 app = create_app()

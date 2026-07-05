@@ -3,7 +3,8 @@ from pydantic import BaseModel, Field, model_validator, field_validator
 
 
 class ProjectPath(BaseModel):
-    project_id: int=Field(gt=0)
+    project_id: int = Field(gt=0)
+
 
 class ProjectGetResponse(BaseModel):
     id: int
@@ -14,8 +15,9 @@ class ProjectGetResponse(BaseModel):
 
 class ProjectUpdateRequest(BaseModel):
     key: str | None = None
-    name : str | None = None
+    name: str | None = None
     description: str | None = None
+
 
 class ProjectUpdateResponse(BaseModel):
     id: int
@@ -23,12 +25,13 @@ class ProjectUpdateResponse(BaseModel):
     name: str | None
     description: str | None
 
+
 class ProjectCreateRequest(BaseModel):
     key: str
     name: str | None = None
     description: str | None = None
 
-    model_config = {"extra" : "forbid"}
+    model_config = {"extra": "forbid"}
 
     @field_validator("key")
     @classmethod
@@ -36,6 +39,7 @@ class ProjectCreateRequest(BaseModel):
         if not value.strip():
             raise HTTPException(400, "key must be valid string")
         return value
+
 
 class ProjectCreateResponse(BaseModel):
     id: int

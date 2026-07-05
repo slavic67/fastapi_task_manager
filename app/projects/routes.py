@@ -3,21 +3,25 @@
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from .schema import ProjectCreateRequest, ProjectCreateResponse, ProjectPath, ProjectUpdateRequest, \
-    ProjectUpdateResponse, ProjectGetResponse
+from .schema import (
+    ProjectCreateRequest,
+    ProjectCreateResponse,
+    ProjectPath,
+    ProjectUpdateRequest,
+    ProjectUpdateResponse,
+    ProjectGetResponse,
+)
 from .service import ProjectServiceDeps
 
-router = APIRouter(prefix="/v1/projects",tags=["Projects"])
+router = APIRouter(prefix="/v1/projects", tags=["Projects"])
 
 
-@router.get("/{project_id}",
-            response_model=ProjectGetResponse,
-            description="""Получает проект по его id, если проекта нет, возвращает ошибку"""
-            )
-async def get_project(
-        service: ProjectServiceDeps,
-        path: ProjectPath = Depends()
-):
+@router.get(
+    "/{project_id}",
+    response_model=ProjectGetResponse,
+    description="""Получает проект по его id, если проекта нет, возвращает ошибку""",
+)
+async def get_project(service: ProjectServiceDeps, path: ProjectPath = Depends()):
     project = await service.get(path.project_id)
     if project is None:
         raise HTTPException(404, "Project not found")
@@ -28,22 +32,25 @@ async def get_project(
         description=project.description,
     )
 
+
 @router.delete(
     "/{project_id}",
-    description="""Удаляет проект по его id, если нет, возвращает ошибку""")
+    description="""Удаляет проект по его id, если нет, возвращает ошибку""",
+)
 async def delete_project(
     service: ProjectServiceDeps,
-        path: ProjectPath = Depends(),
+    path: ProjectPath = Depends(),
 ):
     success = await service.delete(path.project_id)
     if not success:
         raise HTTPException(404, "Project not found")
 
+
 @router.patch("/{project_id}", response_model=ProjectUpdateResponse)
 async def update_project(
-        service: ProjectServiceDeps,
-        data: ProjectUpdateRequest,
-        path: ProjectPath = Depends(),
+    service: ProjectServiceDeps,
+    data: ProjectUpdateRequest,
+    path: ProjectPath = Depends(),
 ):
     project = await service.update(path.project_id, data)
     if project is None:

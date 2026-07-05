@@ -20,14 +20,17 @@ async_session_local = async_sessionmaker(
     expire_on_commit=False,
 )
 
+
 async def get_session() -> AsyncGenerator[AsyncSession, None]:
     async with async_session_local() as session:
         yield session
+
 
 async def check_db(session: AsyncSession) -> int:
     async with engine.connect() as conn:
         result = await session.execute(select(1))
         return result.scalar_one()
+
 
 DbSessionDeps = Annotated[AsyncSession, Depends(get_session)]
 

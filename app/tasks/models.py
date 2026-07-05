@@ -10,10 +10,9 @@ if TYPE_CHECKING:
 
 
 class Task(Base):
-
     __tablename__ = "tasks"
 
-    id: Mapped[int] = mapped_column(primary_key=True,autoincrement=True)
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     is_completed: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -22,12 +21,18 @@ class Task(Base):
         nullable=False,
         index=True,
     )
-    project: Mapped["Project"] =relationship(
+    project: Mapped["Project"] = relationship(
         "Project",
         back_populates="tasks",
     )
 
-    def __init__(self, title: str, is_completed: bool, project_id: int, description: str | None = None):
+    def __init__(
+        self,
+        title: str,
+        is_completed: bool,
+        project_id: int,
+        description: str | None = None,
+    ):
         self.title = title
         self.is_completed = is_completed
         self.project_id = project_id

@@ -8,13 +8,12 @@ from app.projects.model import Project
 
 logger = logging.getLogger(__name__)
 
-class ProjectRepository():
 
+class ProjectRepository:
     def __init__(self, session: DbSessionDeps):
         self.session = session
 
-
-    async def get_by_id(self, project_id : int):
+    async def get_by_id(self, project_id: int):
         return await self.session.get(Project, project_id)
 
     async def save(self, project: Project):
@@ -26,11 +25,13 @@ class ProjectRepository():
 
         return project
 
-    async def delete(self, project : Project):
+    async def delete(self, project: Project):
         await self.session.delete(project)
         await self.session.commit()
 
+
 def get_project_repository(session: DbSessionDeps):
     return ProjectRepository(session)
+
 
 ProjectRepositoryDeps = Annotated[ProjectRepository, Depends(get_project_repository)]

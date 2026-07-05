@@ -11,16 +11,18 @@ from ..projects.repository import ProjectRepositoryDeps, ProjectRepository
 logger = logging.getLogger(__name__)
 
 
-def get_task_service(task_repo: TaskRepositoryDeps, project_repo: ProjectRepositoryDeps):
+def get_task_service(
+    task_repo: TaskRepositoryDeps, project_repo: ProjectRepositoryDeps
+):
     return TaskService(task_repo, project_repo)
 
-class TaskService:
 
-    def __init__(self, task_repo : TaskRepository, project_repo: ProjectRepository):
+class TaskService:
+    def __init__(self, task_repo: TaskRepository, project_repo: ProjectRepository):
         self.task_repo = task_repo
         self.project_repo = project_repo
 
-    async def get(self, task_id : int):
+    async def get(self, task_id: int):
         task: Task = await self.task_repo.get_by_id(task_id)
         if task is None:
             raise HTTPException(404, "Task not found")
@@ -33,6 +35,5 @@ class TaskService:
         task = Task(**data.model_dump(), is_completed=False)
         return await self.task_repo.save(task)
 
-TaskServiceDeps = Annotated[
-    TaskService, Depends(get_task_service)
-]
+
+TaskServiceDeps = Annotated[TaskService, Depends(get_task_service)]

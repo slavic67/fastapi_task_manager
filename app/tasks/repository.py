@@ -6,8 +6,7 @@ from app.core.db import DbSessionDeps
 from app.tasks.models import Task
 
 
-class TaskRepository():
-
+class TaskRepository:
     def __init__(self, session: DbSessionDeps):
         self.session = session
 
@@ -20,10 +19,9 @@ class TaskRepository():
         await self.session.refresh(task)
         return task
 
+
 def get_task_repository(session: DbSessionDeps):
     return TaskRepository(session)
 
-TaskRepositoryDeps= Annotated[
-    TaskRepository,
-    Depends(get_task_repository)
-]
+
+TaskRepositoryDeps = Annotated[TaskRepository, Depends(get_task_repository)]

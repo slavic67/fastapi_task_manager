@@ -13,28 +13,26 @@ logger = logging.getLogger(__name__)
 @router.get(
     "/{task_id}",
     response_model=TaskGetResponse,
-    description="""Получает задачу по его id, если задачи нет, возвращает ошибку"""
+    description="""Получает задачу по его id, если задачи нет, возвращает ошибку""",
 )
-async def get_task(
-        service: TaskServiceDeps,
-        path: TaskPath = Depends()
-):
+async def get_task(service: TaskServiceDeps, path: TaskPath = Depends()):
     res: Task = await service.get(path.task_id)
     return TaskGetResponse(
         id=res.id,
         title=res.title,
         description=res.description,
         is_completed=res.is_completed,
-        project_id=res.project_id
+        project_id=res.project_id,
     )
 
-@router.post("/" , response_model=TaskCreateResponse, status_code=201)
+
+@router.post("/", response_model=TaskCreateResponse, status_code=201)
 async def create_task(service: TaskServiceDeps, data: TaskCreateRequest):
-    res: Task= await service.create(data)
+    res: Task = await service.create(data)
     return TaskCreateResponse(
         id=res.id,
         title=res.title,
         description=res.description,
         is_completed=res.is_completed,
-        project_id=res.project_id
+        project_id=res.project_id,
     )

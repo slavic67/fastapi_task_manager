@@ -7,11 +7,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class AppSettings(BaseModel):
-    name : str = "Board API"
+    name: str = "Board API"
     debug: bool = False
+
 
 class DatabaseSettings(BaseModel):
     url: str
+
 
 class AuthSettings(BaseModel):
     jwt_secret: str
@@ -19,9 +21,7 @@ class AuthSettings(BaseModel):
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra='ignore'
+        env_file=".env", env_file_encoding="utf-8", extra="ignore"
     )
 
     database_url: str
@@ -45,18 +45,22 @@ class Settings(BaseSettings):
         parsed = urlparse(v)
 
         if parsed.scheme not in {"postgresql", "postgresql+asyncpg"}:
-            raise ValueError("database_url scheme must be postgresql or postgresql+asyncpg")
+            raise ValueError(
+                "database_url scheme must be postgresql or postgresql+asyncpg"
+            )
 
         if not parsed.hostname:
             raise ValueError("database_url must include hostname")
 
-        dbname=(parsed.path or "").lstrip("/")
+        dbname = (parsed.path or "").lstrip("/")
         if not dbname:
             raise ValueError("database_url must include database")
 
         return v
 
+
 def get_settings(request: Request) -> Settings:
     return request.app.state.settings
+
 
 SettingsDeps = Annotated[Settings, Depends(get_settings)]
