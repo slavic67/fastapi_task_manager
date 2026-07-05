@@ -59,9 +59,10 @@ async def delete_project(
 async def update_project(
     service: ProjectServiceDeps,
     data: ProjectUpdateRequest,
+    current_user: CurrentUserDeps,
     path: ProjectPath = Depends(),
 ):
-    project = await service.update(path.project_id, data)
+    project = await service.update(path.project_id, data, current_user.id)
     if project is None:
         raise HTTPException(404, "Project not found")
 
@@ -74,8 +75,12 @@ async def update_project(
 
 
 @router.post("/", response_model=ProjectCreateResponse, status_code=201)
-async def create_project(service: ProjectServiceDeps, data: ProjectCreateRequest):
-    res = await service.create(data)
+async def create_project(
+        service: ProjectServiceDeps,
+        data: ProjectCreateRequest,
+        current_user: CurrentUserDeps
+):
+    res = await service.create(data, current_user.id)
     return ProjectCreateResponse(
         id=res.id,
         name=res.name,
