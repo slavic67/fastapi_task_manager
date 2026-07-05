@@ -5,7 +5,7 @@ from fastapi import Depends, HTTPException
 
 from .models import Task
 from .repository import TaskRepository, TaskRepositoryDeps
-from .schema import TaskCreateRequest
+from .schema import TaskCreateRequest, TaskSearchParams
 from ..projects.repository import ProjectRepositoryDeps, ProjectRepository
 
 logger = logging.getLogger(__name__)
@@ -34,6 +34,12 @@ class TaskService:
             raise HTTPException(404, "Project not found")
         task = Task(**data.model_dump(), is_completed=False)
         return await self.task_repo.save(task)
+
+    async def search(self, params: TaskSearchParams) -> tuple[list[Task], int]:
+        return await self.task_repo.search(
+            offset=params.offset,
+            limit=params.limit,
+        )
 
 
 TaskServiceDeps = Annotated[TaskService, Depends(get_task_service)]
