@@ -3,6 +3,7 @@ from typing import Annotated
 
 from fastapi import HTTPException, Depends
 
+from app.users.jwt import create_access_token
 from app.users.model import User
 from app.users.repository import UserRepositoryDeps
 from app.users.schema import UserRegisterRequest, UserLoginRequest
@@ -27,16 +28,17 @@ class UserService:
             raise HTTPException(400, "User already exists")
         hashed = hash_password(data.password)
         user = User(email=data.email, hashed_password=hashed)
-        return await self.user_repo.save(user)
+        saved_user = await self.user_repo.save(user)
+        return create_access_token(saved_user.id)
 
-    async def authenticate(self, data: UserLoginRequest)-> bool:
+    async def authenticate(self, data: UserLoginRequest)-> str:
         user = await self.user_repo.get_by_email(data.email)
         if user is None:
-            return False
+            return None
         if not verify_password(data.password, user.hashed_password):
-            return False
+            return None
 
-        return True
+        return create_access_token(user.id)
 
 
 UserServiceDeps = Annotated[UserService, Depends(get_user_service)]

@@ -7,15 +7,11 @@ class UserLoginRequest(BaseModel):
 
     model_config = {"extra": "forbid"}
 
-class UserLoginResponse(BaseModel):
-    is_loggined: bool
+class JWTResponse(BaseModel):
+    token: str | None
 
 class UserRegisterRequest(BaseModel):
     email: str
     password: str
 
     model_config = {"extra": "forbid"}
-
-class UserRegisterResponse(BaseModel):
-    id: int
-    email: str
