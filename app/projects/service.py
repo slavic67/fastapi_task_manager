@@ -15,8 +15,14 @@ class ProjectService:
     def __init__(self, repo: ProjectRepository):
         self.repo = repo
 
-    async def get(self, project_id: int):
-        return await self.repo.get_by_id(project_id)
+    async def get(self, project_id: int, user_id: int):
+        project = await self.repo.get_by_id(project_id)
+        if project is None:
+            return None
+        member = await self.repo.get_member(project_id, user_id)
+        if member is None:
+            return None
+        return project
 
     async def create(self, data: ProjectCreateRequest, user_id: int):
         project = Project(
